@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AYDAPP — каталог релизов для Mac и Windows. Всё о треках, альбомах и артистах хранится на вашем компьютере. Удобный релизный календарь. Пишите питчинг за 1 минуту.">
+<meta name="referrer" content="no-referrer">
+<title>AYDAPP — каталог релизов</title>
+<link rel="icon" href="aydapp.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header><a href="#top" class="brand"><img src="aydapp.svg" width="46" height="46" alt=""><span>AYDAPP</span></a>
+<nav><a class="telegram" href="https://t.me/dm_postpunk" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал автора" title="Telegram-канал автора"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="currentColor"/><path fill="#fff" d="M7.1 15.3 23 9.1c1-.4 1.6.1 1.3 1.6l-2.6 12.2c-.2 1-1 1.3-1.8.7l-6-4.4 7.1-7c.4-.4.1-.6-.4-.3l-8.8 5.6-4.5-1.3c-.9-.3-1-.6-.2-.9Z"/></svg></a><a href="#tour">Возможности</a><a href="#faq">Вопросы</a><a class="pill" href="#download">Скачать <span>↓</span></a></nav></header>
+<main id="top">
+<section class="hero">
+<div class="intro">
+<p class="type"><i></i> Для музыкантов и продюсеров</p>
+<h1>Каталог<br>релизов<span>.</span></h1>
+<p class="lead">Всё о треках, альбомах и артистах хранится на вашем компьютере. Удобный релизный календарь. Пишите питчинг за 1 минуту.</p>
+<p class="lead">Вставьте мультиссылку артиста или релиза — AYDAPP автоматически соберёт все доступные ссылки на площадки.</p>
+<a class="cta" href="#download">Скачать AYDAPP <span>↓</span></a><small>macOS · Apple Silicon &nbsp; / &nbsp; Windows · x64</small>
+</div>
+<div class="deck" role="group" aria-label="Обложки релизов">
+<div class="art"><div class="record"><div></div></div><img id="sleeve" src="dm.jpg" alt="Обложка сингла «Солнце»" width="880" height="880"></div>
+<div class="credits">
+<button data-step="-1" aria-label="Предыдущая обложка">←</button>
+<span aria-live="polite" aria-atomic="true"><b id="artist">Дворец молодежи</b><span id="title">Солнце</span></span>
+<button data-step="1" aria-label="Следующая обложка">→</button>
+</div></div>
+</section>
+<section id="tour">
+<div class="bar"><h2>Внутри AYDAPP</h2><div class="tabs" role="group" aria-label="Обзор приложения">
+<button data-key="card" aria-pressed="true">Трек</button><button data-key="album" aria-pressed="false">Альбом</button><button data-key="search" aria-pressed="false">Поиск</button><button data-key="calendar" aria-pressed="false">Календарь</button></div></div>
+<p id="caption" aria-live="polite">Слушайте трек, добавляйте заметки и готовьте питч. Обложка, UPC/ISRC, лейбл, ФИО авторов и ссылки на площадки всегда под рукой.</p>
+<div class="screen"><a id="zoom" href="card.png" target="_blank" rel="noopener" title="Открыть в полном размере"><img id="shot" src="card.png" width="2800" height="1448" alt="Карточка сингла ISART «Давай сойдём с ума» в приватном режиме AYDAPP"></a></div>
+</section>
+<section id="faq">
+<h2>Частые <br>вопросы</h2>
+<div>
+<details open><summary>Придётся переносить все файлы?</summary><p>Нет. При импорте AYDAPP может запомнить, где лежат оригиналы, или скопировать их в библиотеку. Проекты с привязанными сэмплами удобнее оставить на месте.</p></details>
+<details><summary>Можно работать без интернета?</summary><p>Да. Для каталога, заметок, календаря и локальных бэкапов аккаунт не нужен. Сеть понадобится для импорта по ссылке, проверки обновлений и обращения к онлайн-сервисам ИИ.</p></details>
+<details><summary>Что попадает в резервную копию?</summary><p>В ZIP входят карточки, справочники, тексты, питчи и документы. Аудио, обложки, видео и проекты DAW сохраняйте отдельно. Архив может содержать договоры и пути к файлам. Храните его в безопасном месте.</p></details>
+<details><summary>Как работает ИИ?</summary><p>Вставьте сведения о релизе, чтобы заполнить поля карточки, или подготовьте бриф для питчинга. Можно использовать свой Codex или скопировать задание в другой чат. Перед сохранением вы проверяете результат.</p></details>
+</div></section>
+<section id="download"><div><p class="type">AYDAPP &nbsp; / &nbsp; DESKTOP</p><h2>Скачать AYDAPP</h2><p id="status" role="status">Установщики появятся после первого стабильного выпуска.</p></div>
+<div class="downloads"><a id="mac" aria-disabled="true"><b>macOS</b><small>Apple Silicon · DMG</small><span>↓</span></a><a id="win" aria-disabled="true"><b>Windows</b><small>x64 · EXE</small><span>↓</span></a></div>
+<p class="signing">Сборка для Mac подписана локально и не проходила нотариализацию Apple. Установщик Windows не подписан. Система может показать предупреждение или заблокировать запуск.</p>
+<button id="retry" hidden>Проверить ещё раз</button></section>
+</main>
+<footer><span>AYDAPP &nbsp; © 2026</span><a href="#top">Наверх ↑</a></footer>
+</body></html>
