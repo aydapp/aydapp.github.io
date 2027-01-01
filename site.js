@@ -29,29 +29,25 @@ for(const button of tabs)button.onclick=()=>{
   shot.alt=captions[key][0]
   document.getElementById('caption').textContent=captions[key][1]
 }
-const retry=document.getElementById('retry'),message=document.getElementById('status')
+// The HTML links point to the verified preview even if the GitHub API is unavailable.
+// Only replace them as a set, so both installers and their checksums stay in sync.
 async function downloads(){
-  retry.hidden=true
   try{
     const response=await fetch('https://api.github.com/repos/aydapp/desktop/releases/latest',{signal:AbortSignal.timeout(10000),credentials:'omit'})
-    if(response.status===404){message.textContent='Установщики появятся после первого стабильного выпуска.';return}
-    if(!response.ok)throw Error()
+    if(!response.ok)return
     const {tag_name:tag,assets,draft,prerelease}=await response.json()
-    if(draft||prerelease||!/^v\d+\.\d+\.\d+$/.test(tag))return
+    if(draft||prerelease||!/^v\d+\.\d+\.\d+$/.test(tag)||!Array.isArray(assets))return
     const base='https://github.com/aydapp/desktop/releases/'
-    let count=0
-    for(const [id,name] of [['mac','AYDAPP-macOS-arm64.dmg'],['win','AYDAPP-Windows-x64.exe']]){
-      if(!assets.some(a=>a.name===name&&a.state==='uploaded'&&a.size>0&&a.browser_download_url===base+'download/'+tag+'/'+name))continue
-      const link=document.getElementById(id)
-      link.href=base+'latest/download/'+name
-      link.removeAttribute('aria-disabled')
-      count++
-    }
-    message.textContent=count?'Стабильная версия '+tag.slice(1)+(count===1?'. Вторая сборка пока недоступна.':''):'Установщики пока не опубликованы.'
+    const files={mac:'AYDAPP-macOS-arm64.dmg',win:'AYDAPP-Windows-x64.exe',checksums:'SHA256SUMS.txt'}
+    const url=name=>base+'download/'+tag+'/'+name
+    if(!Object.values(files).every(name=>assets.some(a=>a.name===name&&a.state==='uploaded'&&a.size>0&&a.browser_download_url===url(name))))return
+    for(const [id,name] of Object.entries(files))document.getElementById(id).href=url(name)
+    document.getElementById('instructions').href=base+'tag/'+tag
+    document.getElementById('version').textContent='Стабильная версия '+tag.slice(1)
+    document.getElementById('previewLabel').hidden=true
+    document.getElementById('status').textContent='Перед обновлением сохраните копию библиотеки и внешних файлов.'
   }catch{
-    message.textContent='Не удалось проверить наличие сборок.'
-    retry.hidden=false
+    // Keep the pinned release when offline or rate-limited.
   }
 }
-retry.onclick=downloads
 if(location.protocol==='https:')downloads()
