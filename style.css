@@ -9,6 +9,11 @@ a,button{color:inherit;text-decoration:none}
 button,summary{cursor:pointer}
 a:hover,button:hover,summary:hover{color:#c53515}
 .brand{gap:12px;font-weight:750;font-size:22px;letter-spacing:-1px;line-height:1.04}
+.brand a{display:flex;align-items:center;gap:inherit}
+.brandMeaning{position:relative;display:grid;gap:5px;padding:8px 14px;margin-left:10px;background:#d9f1e6;border-radius:16px 16px 16px 5px;font-size:13px;line-height:1.3;letter-spacing:0;font-weight:500;white-space:nowrap}
+.brandMeaning::before{content:"";position:absolute;bottom:0;left:-7px;width:13px;height:13px;background:inherit;clip-path:polygon(0 100%,28% 80%,46% 50%,54% 0,100% 100%)}
+.translation{display:flex;align-items:center;gap:6px;padding-top:5px;border-top:1px solid #185e4733;color:#185e47}
+.translation svg{flex:none}
 nav{gap:clamp(16px,2.1vw,32px);font-size:15px;font-weight:500}
 nav .telegram{display:grid;place-items:center;width:44px;height:44px;color:#229ed9;flex:none}
 nav .telegram:hover,nav .telegram:focus-visible{color:#137bb4}
@@ -97,6 +102,15 @@ details p{padding:16px 6% 0 0}
 .releaseLinks a{color:#a1e5c7;text-decoration:underline;text-underline-offset:4px}
 .releaseLinks a:hover{color:white}
 footer{padding:38px 0}
+@media(min-width:801px) and (max-width:1100px), (max-width:660px){
+.brand{flex-direction:column;align-items:flex-start;gap:9px 12px}
+.brandMeaning{margin-left:7px}
+}
+@media(min-width:801px) and (max-width:1100px){
+header{height:142px}
+nav{gap:clamp(10px,1.55vw,16px)}
+.brandMeaning{font-size:12px;padding-inline:11px}
+}
 @media(max-width:800px), (hover:none) and (pointer:coarse){
 .installHelp details{display:none}
 .installHelp .signing{padding-top:0}
