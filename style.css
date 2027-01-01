@@ -97,6 +97,10 @@ details p{padding:16px 6% 0 0}
 .releaseLinks a{color:#a1e5c7;text-decoration:underline;text-underline-offset:4px}
 .releaseLinks a:hover{color:white}
 footer{padding:38px 0}
+@media(max-width:800px), (hover:none) and (pointer:coarse){
+.installHelp details{display:none}
+.installHelp .signing{padding-top:0}
+}
 @media(max-width:800px){
 header{height:78px}nav{gap:16px}
 .hero,#faq,#download{grid-template-columns:1fr;gap:40px}
